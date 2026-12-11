@@ -16,10 +16,10 @@
   #ui{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px;pointer-events:none}
   #ui .panel{pointer-events:auto;max-width:640px;margin:0 auto;background:rgba(255,248,234,.97);border:3px solid var(--ink);border-radius:22px;box-shadow:var(--shadow);padding:10px 12px}
   .tabs{display:flex;gap:6px;margin-bottom:8px}
-  .tabs button{flex:1;font-family:"Baloo";font-size:17px;border:2px solid var(--ink);background:#fff;border-radius:16px;padding:4px 2px;cursor:pointer}
+  .tabs button{flex:1;font-family:"Marhey";font-size:17px;border:2px solid var(--ink);background:#fff;border-radius:14px 5px 14px 5px;padding:4px 2px;cursor:pointer}
   .tabs button.on{background:var(--sun)}
   .row{display:flex;flex-wrap:wrap;gap:6px}
-  .row button{font-family:"Baloo";font-size:15px;border:2px solid #d9c39a;background:#fff;border-radius:14px;padding:2px 10px;cursor:pointer}
+  .row button{font-family:"Marhey";font-size:15px;border:2px solid #d9c39a;background:#fff;border-radius:14px;padding:2px 10px;cursor:pointer}
   .row button.on{border-color:var(--ink);background:#fff3c4}
   #msg{font-size:16.5px;line-height:1.6;margin-top:6px;max-height:30vh;overflow:auto}
   #msg li{margin:2px 0}
@@ -27,7 +27,7 @@
   .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-left:4px;vertical-align:middle}
   #top{position:fixed;top:8px;right:8px;left:8px;z-index:21;display:flex;justify-content:space-between;pointer-events:none}
   #top>*{pointer-events:auto}
-  #scanhint{position:fixed;top:30%;left:50%;transform:translateX(-50%);z-index:15;background:rgba(0,0,0,.55);color:#fff;padding:10px 18px;border-radius:20px;font-family:"Baloo";font-size:18px;text-align:center}
+  #scanhint{position:fixed;top:30%;left:50%;transform:translateX(-50%);z-index:15;background:rgba(0,0,0,.55);color:#fff;padding:10px 18px;border-radius:20px;font-family:"Marhey";font-size:18px;text-align:center}
   a-scene{position:fixed!important;inset:0}
 </style>
 </head>
@@ -39,33 +39,33 @@
     <div class="hero">
       <div>
         <span class="pill">واجهة الهدف التعليمي • واقع معزز WebAR</span>
-        <h1>بركة الطاقة ⚡</h1>
+        <h1>بركة الطاقة</h1>
         <div class="mascot"><img src="../assets/img/bulbul_phone.webp" alt="البلبل يمسك هاتفاً">
-          <div class="bubble">وجّه كاميرا الجوال نحو <b>بطاقة البركة</b>، وستظهر الشبكة الغذائية فوقها. حلّلها مع زميلك!</div></div>
+          <div class="bubble">اضغط «ابدأ الآن» وستظهر <b>شبكة البركة الغذائية</b> أمامك في الفصل عبر كاميرا الجوال. حلّلها مع زميلك!</div></div>
       </div>
       <img src="../assets/ar/target.jpg" alt="بطاقة البركة: الصورة التي توجَّه إليها الكاميرا" style="width:100%;border-radius:18px;box-shadow:var(--shadow)">
     </div>
     <div class="card">
       <h3>خطوات النشاط</h3>
       <ol class="steps">
-        <li>افتح <b>بطاقة البركة</b> على شاشة الكتاب أو الحاسوب، أو اطبعها.</li>
-        <li>اضغط «ابدأ بالكاميرا» واسمح باستخدام الكاميرا، ثم وجّهها نحو البطاقة.</li>
+        <li>اضغط «ابدأ الآن» واسمح باستخدام الكاميرا: ستظهر شبكة البركة أمامك في الفصل. حرّك الجوال لتنظر حولها.</li>
+        <li>(اختياري) لتثبيت الشبكة على الورق: اختر «ثبّت على بطاقة البركة» ووجّه الكاميرا نحو البطاقة.</li>
         <li><b>⚡ تدفّق الطاقة:</b> راقب النقاط الذهبية؛ إنها الطاقة تنتقل من الشمس إلى المخلوقات.</li>
         <li><b>🔗 السلاسل:</b> اختر سلسلة وتتبّعها من المنتِج إلى المستهلك الأخير.</li>
         <li><b>❓ ماذا لو؟</b> أخفِ مخلوقاً، <u>توقّع</u> مع زميلك من يتأثر، ثم اضغط «اكشف» وقارن.</li>
       </ol>
-      <div class="row" style="gap:10px">
-        <button class="btn green" id="go-cam">📷 ابدأ بالكاميرا</button>
-        <button class="btn ghost" id="go-prev">🖥️ عرض بدون كاميرا</button>
-        <a class="btn ghost small" href="../assets/ar/target.jpg" target="_blank">🖨️ بطاقة البركة للطباعة</a>
+      <div class="row" style="gap:12px;align-items:center">
+        <button class="btn green" id="go-live"><img class="ico" src="../assets/img/icon_ar.webp" alt="">ابدأ الآن – واقع معزز مباشر</button>
+        <button class="btn" id="go-cam"><img class="ico" src="../assets/img/bulbul_phone.webp" alt="">ثبّت الشبكة على بطاقة البركة</button>
+        <button class="btn ghost" id="go-prev"><img class="ico" src="../assets/img/bulbul_point.webp" alt="">عرض بدون كاميرا</button>
       </div>
-      <p style="font-size:15px;color:var(--ink2);margin-top:10px">يعمل في متصفح Chrome على أندرويد وSafari على iPhone دون تنزيل أي تطبيق.</p>
+      <p style="font-size:15px;color:var(--ink2);margin-top:10px"><b>المباشر:</b> تظهر الشبكة أمامك في الغرفة فوراً عبر الكاميرا، وتبقى في مكانها عندما تحرّك الجوال حولك. <b>البطاقة:</b> تلتصق الشبكة بالبطاقة المطبوعة وتتحرك معها. يعمل في Chrome (أندرويد) وSafari (iPhone) دون تنزيل تطبيق.</p>
     </div>
   </div>
 </section>
 
 <div id="top" class="hidden">
-  <a class="btn small ghost" href="../">🏠 الرئيسية</a>
+  <a class="btn small ghost" href="../"><img class="ico" src="../assets/img/bulbul_wave.webp" alt="">الرئيسية</a>
   <span class="btn small ghost">⭐ <span data-points>0</span></span>
 </div>
 <div id="scanhint" class="hidden">🔍 وجّه الكاميرا نحو بطاقة البركة</div>
@@ -73,9 +73,9 @@
 <div id="ui" class="hidden">
   <div class="panel"><button id="fold" title="تصغير" style="float:left;border:2px solid var(--ink);background:#fff;border-radius:12px;font-size:16px;cursor:pointer">▾</button>
     <div class="tabs">
-      <button data-t="flow" class="on">⚡ الطاقة</button>
-      <button data-t="chain">🔗 السلاسل</button>
-      <button data-t="whatif">❓ ماذا لو؟</button>
+      <button data-t="flow" class="on"><img src="../assets/img/sun.webp" alt="" style="width:22px;vertical-align:middle"> الطاقة</button>
+      <button data-t="chain"><img src="../assets/img/grasshopper.webp" alt="" style="width:22px;vertical-align:middle"> السلاسل</button>
+      <button data-t="whatif"><img src="../assets/img/bulbul_think.webp" alt="" style="width:22px;vertical-align:middle"> ماذا لو؟</button>
     </div>
     <div id="opts" class="row"></div>
     <div id="msg"></div>
@@ -88,6 +88,9 @@
 const $ = s => document.querySelector(s);
 let web = null, tab = 'flow', picked = null;
 function sceneHTML(cam) {
+  if (cam === 'live') return `<a-scene renderer="antialias:true;alpha:true" vr-mode-ui="enabled:false" device-orientation-permission-ui="enabled:true" style="background:transparent">
+       <a-entity id="rig"><a-entity camera position="0 1.6 0" look-controls="magicWindowTrackingEnabled:true;touchEnabled:true"></a-entity></a-entity>
+       <a-entity id="place" position="0 1.5 -1.7" scale="1 1 1"><a-entity id="web" food-web></a-entity></a-entity></a-scene>`;
   const card = `<a-image src="../assets/ar/target.jpg" width="1" height="${989/1056}" position="0 0 0" ${cam ? 'visible="false"' : ''}></a-image>`;
   const webEnt = `<a-entity id="web" food-web></a-entity>`;
   return cam
@@ -98,12 +101,19 @@ function sceneHTML(cam) {
          <a-entity camera position="0 -0.32 1.45" look-controls="enabled:false"></a-entity>
          <a-entity id="spin" rotation="-8 0 0">${card}${webEnt}</a-entity></a-scene>`;
 }
+async function startVideo() {
+  const v = document.createElement('video'); v.setAttribute('playsinline', ''); v.muted = true; v.autoplay = true;
+  v.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:-1';
+  document.body.prepend(v);
+  v.srcObject = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+  document.body.style.background = 'none';
+}
 function launch(cam) {
   $('#start').classList.add('hidden'); $('#ui').classList.remove('hidden'); $('#top').classList.remove('hidden');
   $('#scene-holder').innerHTML = sceneHTML(cam);
   const sc = document.querySelector('a-scene');
   sc.addEventListener('loaded', () => { web = document.querySelector('#web').components['food-web']; setTab('flow'); });
-  if (cam) {
+  if (cam === true) {
     $('#scanhint').classList.remove('hidden');
     sc.addEventListener('renderstart', () => {
       const a = document.querySelector('#anchor');
@@ -111,7 +121,7 @@ function launch(cam) {
       a.addEventListener('targetLost', () => $('#scanhint').classList.remove('hidden'));
     });
     sc.addEventListener('arError', () => { Game.toast('تعذّر تشغيل الكاميرا – جرّب «عرض بدون كاميرا»', 4500); });
-  } else {
+  } else if (cam === false) {
     // تدوير المشهد بالسحب في وضع العرض
     let down = null; const spin = () => document.querySelector('#spin');
     sc.addEventListener('pointerdown', e => down = { x: e.clientX, y: e.clientY, r: spin().getAttribute('rotation') });
@@ -120,8 +130,18 @@ function launch(cam) {
   }
 }
 $('#go-cam').onclick = () => launch(true);
+$('#go-live').onclick = async () => {
+  try { if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission(); } catch (e) {}
+  try { await startVideo(); } catch (e) { Game.toast('تعذّر تشغيل الكاميرا – سنعرض الشبكة بدون كاميرا', 4000); return launch(false); }
+  launch('live');
+  setTimeout(() => Game.toast('حرّك الجوال حولك… الشبكة أمامك! 🎉'), 1200);
+  const rc = document.createElement('button'); rc.className = 'btn small ghost'; rc.textContent = 'أعِد الشبكة أمامي';
+  rc.onclick = () => { const c = document.querySelector('[camera]').object3D; const d = new AFRAME.THREE.Vector3(); c.getWorldDirection(d);
+    const p = document.querySelector('#place'); p.object3D.position.set(-d.x * 1.7, 1.5, -d.z * 1.7); p.object3D.lookAt(0, 1.5, 0); };
+  document.querySelector('#top').appendChild(rc);
+};
 $('#go-prev').onclick = () => launch(false);
-if (new URLSearchParams(location.search).get('mode') === 'preview') launch(false);
+const _m = new URLSearchParams(location.search).get('mode'); if (_m === 'preview') launch(false); if (_m === 'live') $('#go-live').click();
 
 const MSG = {
   flow: `<b>تدفّق الطاقة:</b> النقاط الذهبية هي الطاقة. من أين تبدأ؟ إلى أين تذهب أولاً؟ <br>👀 لاحظ: كل سهم يشير <b>من الغذاء إلى من يأكله</b>.

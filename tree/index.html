@@ -2,30 +2,30 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مسار الشجرة 🌳 – تحدّي خليج توبلي</title>
+<title>مسار الشجرة – تحدّي خليج توبلي</title>
 <link rel="icon" href="../assets/img/badge_tree.webp">
 <link rel="stylesheet" href="../assets/css/style.css">
 <script src="../assets/js/common.js"></script>
 <style>
   .pyr{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px 0}
   .lv{display:flex;align-items:center;justify-content:center;gap:10px;border:3px solid var(--ink);border-radius:14px;min-height:96px;padding:4px 10px;position:relative}
-  .lv .lbl{font-family:"Baloo";font-size:15px;min-width:110px;text-align:center}
-  .lv .en{font-family:"Baloo";background:var(--sun);border:2px solid var(--ink);border-radius:20px;padding:0 10px;font-size:15px}
+  .lv .lbl{font-family:"Marhey";font-size:15px;min-width:110px;text-align:center}
+  .lv .en{font-family:"Marhey";background:var(--sun);border:2px solid var(--ink);border-radius:20px;padding:0 10px;font-size:15px}
   .lv .drop{width:110px;min-height:84px;border:2px dashed var(--ink2);border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.7)}
   .lv .drop.over{background:#fff3c4}
   .pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
   .scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-  .scen button{font-family:"Tajawal";font-size:16px;text-align:right;border:2px solid #e2cfa9;background:#fff;border-radius:14px;padding:10px;cursor:pointer}
+  .scen button{font-family:"Readex";font-size:16px;text-align:right;border:2px solid #e2cfa9;background:#fff;border-radius:14px;padding:10px;cursor:pointer}
   .scen button.on{border-color:var(--ink);background:#fff3c4}
 </style>
 </head>
 <body>
-<div class="topbar"><a href="../">🏠 رحلة الطاقة</a><div class="score">⭐ <b data-points>0</b></div></div>
+<div class="topbar"><a href="../"><img class="ico" src="../assets/img/bulbul_wave.webp" alt=""> رحلة الطاقة</a><div class="score">⭐ <b data-points>0</b></div></div>
 <div class="wrap">
   <div class="hero">
     <div>
       <span class="pill tag-tree">المسار الثالث • المستوى المرتفع (أكثر من ٧٥) • محتوى إثرائي</span>
-      <h1>مسار الشجرة 🌳 – تحدّي خليج توبلي</h1>
+      <h1>مسار الشجرة – تحدّي خليج توبلي</h1>
       <div class="mascot"><img src="../assets/img/bulbul_point.webp" alt="">
         <div class="bubble">أنت جاهز لتحدٍّ أكبر! سنستكشف بيئة بحرينية حقيقية: <b>غابات القرم في خليج توبلي</b>، ونكتشف لماذا <b>تقلّ الطاقة</b> كلما صعدنا في السلسلة، وكيف <b>يؤثر الإنسان</b> في الشبكة.</div></div>
     </div>
@@ -33,13 +33,13 @@
   </div>
 
   <section class="card">
-    <h2>المهمة ١: رحلة الواقع الافتراضي ٣٦٠° 🥽</h2>
+    <h2>المهمة ١: رحلة الواقع الافتراضي ٣٦٠°</h2>
     <p>ادخل إلى ساحل القرم في خليج توبلي بتقنية الواقع الافتراضي. انظر حولك (٣٦٠°) واضغط على <b>النقاط المضيئة</b> لتجمع <b>٦ بطاقات علمية</b>، ثم ارسم الشبكة الغذائية التي اكتشفتها.</p>
-    <a class="btn teal" href="../vr/">🥽 ادخل خليج توبلي (VR 360°)</a>
+    <a class="btn teal" href="../vr/"><img class="ico" src="../assets/img/icon_vr.webp" alt="">ادخل خليج توبلي (VR 360°)</a>
   </section>
 
   <section class="card" id="pyr">
-    <h2>المهمة ٢: ابنِ هرم الطاقة 🔺</h2>
+    <h2>المهمة ٢: ابنِ هرم الطاقة</h2>
     <p>اسحب كل مخلوق إلى مستواه في الهرم. لاحظ الطاقة المتبقية في كل مستوى: <b>لا ينتقل إلا جزء صغير (نحو العُشر)</b> من الطاقة إلى المستوى التالي، لأن كل مخلوق يستخدم معظم طاقته في الحركة والنمو والتنفّس.</p>
     <div class="pyr" id="levels"></div>
     <div class="pool" id="pool5"></div>
@@ -47,7 +47,7 @@
   </section>
 
   <section class="card" id="sc">
-    <h2>المهمة ٣: أنت حارس البيئة 🛡️</h2>
+    <h2>المهمة ٣: أنت حارس البيئة</h2>
     <p>اختر ما يحدث في خليج توبلي، ثم توقّع أثره على الشبكة قبل أن تقرأ النتيجة.</p>
     <div class="scen" id="scen"></div>
     <div id="r6" class="bubble hidden" style="margin-top:12px"></div>
@@ -60,8 +60,8 @@
       <div class="badge" data-id="pyramid"><img src="../assets/img/badge_tree.webp" alt="">مهندس الهرم</div>
       <div class="badge" data-id="guard"><img src="../assets/img/mangrove.webp" alt="">حارس البيئة</div>
     </div>
-    <p><a class="btn small teal" href="https://docs.google.com/forms/d/e/1FAIpQLSdGGikSUxdnfO3NMVwwLplIt4ynOGeE9EgWzqLeMgcvYVJXUQ/viewform" target="_blank">📝 تقييم مسار الشجرة</a>
-      ثم <a class="btn small green" href="../ar/">⚡ واجهة الهدف: بركة الطاقة</a></p>
+    <p><a class="btn small teal" href="https://docs.google.com/forms/d/e/1FAIpQLSdGGikSUxdnfO3NMVwwLplIt4ynOGeE9EgWzqLeMgcvYVJXUQ/viewform" target="_blank"><img class="ico" src="../assets/img/leaf.webp" alt="">تقييم مسار الشجرة</a>
+      ثم <a class="btn small green" href="../ar/"><img class="ico" src="../assets/img/icon_ar.webp" alt="">واجهة الهدف: بركة الطاقة</a></p>
   </section>
   <p class="foot">مقرر TCIT419 • درس السلاسل والشبكات الغذائية – العلوم للصف الثالث الابتدائي (مملكة البحرين)</p>
 </div>

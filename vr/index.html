@@ -11,14 +11,14 @@
   body{overflow:hidden;height:100vh}
   #hud{position:fixed;top:8px;left:8px;right:8px;z-index:10;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
   #hud>*{pointer-events:auto}
-  #found{background:rgba(255,248,234,.95);border:3px solid var(--ink);border-radius:18px;padding:4px 12px;font-family:"Baloo";font-size:17px}
+  #found{background:rgba(255,248,234,.95);border:3px solid var(--ink);border-radius:18px;padding:4px 12px;font-family:"Marhey";font-size:17px}
   #info{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:12;width:min(560px,94vw);background:rgba(255,248,234,.98);border:3px solid var(--ink);border-radius:22px;box-shadow:var(--shadow);padding:12px 16px;display:flex;gap:12px;align-items:center}
   #info img{width:96px;flex:none}
   #info h3{margin:0}
   #intro{position:fixed;inset:0;z-index:20;background:rgba(29,42,36,.72);display:flex;align-items:center;justify-content:center;padding:14px}
   #intro .card{max-width:560px}
   #final{position:fixed;inset:0;z-index:20;background:rgba(29,42,36,.72);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
-  .opt{display:block;width:100%;text-align:right;font-family:"Tajawal";font-size:17px;border:2px solid #e2cfa9;background:#fff;border-radius:14px;padding:8px 12px;margin:6px 0;cursor:pointer}
+  .opt{display:block;width:100%;text-align:right;font-family:"Readex";font-size:17px;border:2px solid #e2cfa9;background:#fff;border-radius:14px;padding:8px 12px;margin:6px 0;cursor:pointer}
   .opt.good{border-color:var(--leaf);background:#eef8e4}.opt.bad{border-color:var(--coral);background:#fde9e4}
 </style>
 </head>
@@ -33,7 +33,7 @@
 </a-scene>
 
 <div id="hud">
-  <a class="btn small ghost" href="../tree/">⬅ مسار الشجرة</a>
+  <a class="btn small ghost" href="../tree/"><img class="ico" src="../assets/img/badge_tree.webp" alt="">مسار الشجرة</a>
   <div id="found">🃏 البطاقات: <span id="cnt">0</span> / 6</div>
 </div>
 <div id="info" class="hidden"><img id="iimg" src="" alt=""><div><h3 id="ititle"></h3><div id="itext"></div></div></div>
@@ -46,11 +46,11 @@
     <li>اجمع البطاقات الست، ثم أجب عن تحدّي الشبكة.</li>
     <li>لتجربة النظارة: اضغط زر <b>VR</b> أسفل الشاشة وضع الجوال في نظارة كرتونية.</li>
   </ol>
-  <button class="btn green" onclick="document.getElementById('intro').remove()">🥽 ابدأ الرحلة</button>
+  <button class="btn green" onclick="document.getElementById('intro').remove()"><img class="ico" src="../assets/img/icon_vr.webp" alt="">ابدأ الرحلة</button>
 </div></div>
 
 <div id="final" class="hidden"><div class="card" style="max-width:600px">
-  <h2>🏆 تحدّي شبكة خليج توبلي</h2>
+  <h2>تحدّي شبكة خليج توبلي</h2>
   <p id="fq"></p><div id="fo"></div><div id="ff"></div>
 </div></div>
 
