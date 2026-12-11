@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسار البذرة 🌱 – ألعاب المخلوقات الحية وغذاء النبات</title>
+<link rel="icon" href="../assets/img/badge_seed.webp">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/common.js"></script>
+<style>
+  .zones{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+  .zone h3{width:100%;margin:0 0 4px;text-align:center}
+  #pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:120px}
+  .leafbox{position:relative;width:260px;height:260px;margin:0 auto;border-radius:50%;background:radial-gradient(#f2f9e6,#dcefc6);border:3px dashed var(--leaf)}
+  .leafbox img.leaf{width:200px;position:absolute;inset:0;margin:auto;transition:transform .5s}
+  .leafbox.fed img.leaf{transform:scale(1.12) rotate(-6deg);filter:drop-shadow(0 0 18px #ffe066)}
+  .got{display:flex;gap:6px;justify-content:center;min-height:50px;margin-top:8px}
+  .got img{width:46px}
+  .lvl{display:flex;align-items:center;gap:10px}
+  .lvl img{width:70px}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../">🏠 رحلة الطاقة</a><div class="score">⭐ <b data-points>0</b></div></div>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="pill tag-seed">المسار الأول • المستوى المنخفض (أقل من ٢٥)</span>
+      <h1>مسار البذرة 🌱</h1>
+      <div class="mascot"><img src="../assets/img/bulbul_wave.webp" alt="">
+        <div class="bubble">قبل أن نتعلم «من يأكل من»، لنتأكد أننا نعرف: <b>من هو الحي؟</b> و<b>كيف يصنع النبات غذاءه؟</b> العب واجمع النجوم!</div></div>
+    </div>
+    <img src="../assets/img/badge_seed.webp" alt="شارة مسار البذرة" style="width:220px;margin:auto">
+  </div>
+
+  <!-- اللعبة ١ -->
+  <section class="card" id="g1">
+    <div class="lvl"><img src="../assets/img/icon_game.webp" alt=""><div><h2>اللعبة ١: حيٌّ أم غيرُ حيّ؟</h2>
+      <div>اسحب كل بطاقة إلى السلة الصحيحة. تذكّر: المخلوق الحي <b>ينمو، ويتغذى، ويحتاج إلى الماء</b>.</div></div></div>
+    <div class="progress" style="margin:10px 0"><i id="p1"></i></div>
+    <div id="pool"></div>
+    <div class="zones">
+      <div class="zone" data-z="live"><h3>🌿 مخلوق حيّ</h3></div>
+      <div class="zone" data-z="non"><h3>🪨 شيء غير حيّ</h3></div>
+    </div>
+    <div id="r1" class="bubble hidden"></div>
+  </section>
+
+  <!-- اللعبة ٢ -->
+  <section class="card" id="g2">
+    <div class="lvl"><img src="../assets/img/leaf.webp" alt=""><div><h2>اللعبة ٢: مطبخ الورقة 🍃</h2>
+      <div>الورقة هي «مطبخ» النبات. اسحب إليها <b>المكوّنات الثلاثة</b> التي تحتاج إليها لتصنع الغذاء. احذر من المكوّنات الخاطئة!</div></div></div>
+    <div class="leafbox zone" data-z="leaf" style="display:block"><img class="leaf" src="../assets/img/leaf.webp" alt="ورقة نبات"></div>
+    <div class="got" id="got"></div>
+    <div id="pool2" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"></div>
+    <div id="r2" class="bubble hidden" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card soft">
+    <h2>شارات المسار</h2>
+    <div class="badge-row">
+      <div class="badge" data-id="life"><img src="../assets/img/badge_seed.webp" alt="">مستكشف الحياة</div>
+      <div class="badge" data-id="chef"><img src="../assets/img/leaf.webp" alt="">طاهي الورقة</div>
+    </div>
+    <p>بعد أن تجمع الشارتين: <a class="btn small teal" href="https://docs.google.com/forms/d/e/1FAIpQLSdvSDqpBORXWUbpayFxX69uF6BmHLEaKFmUc_7q7WmaSqbCpw/viewform" target="_blank">📝 تقييم مسار البذرة</a>
+      ثم انتقل إلى <a class="btn small green" href="../ar/">⚡ واجهة الهدف: بركة الطاقة</a></p>
+  </section>
+  <p class="foot">مقرر TCIT419 • درس السلاسل والشبكات الغذائية – العلوم للصف الثالث الابتدائي (مملكة البحرين)</p>
+</div>
+<script>
+const IMG = n => `../assets/img/${n}.webp`;
+function chip(id, label, data) { const d = document.createElement('div'); d.className = 'chip'; d.dataset.k = data; d.dataset.id = id; d.innerHTML = `<img src="${IMG(id)}" alt="">${label}`; return d; }
+// ------- اللعبة ١
+const ITEMS1 = [['grasshopper','الجرادة','live'],['rock','الصخرة','non'],['frog','الضفدع','live'],['water','قطرة الماء','non'],['mangrove','شجرة القرم','live'],
+  ['chair','الكرسي','non'],['rabbit','الأرنب','live'],['soil','التربة','non'],['hen','الدجاجة','live'],['wind','الهواء','non']];
+const pool = document.getElementById('pool'); let done1 = 0, miss1 = 0;
+Game.shuffle(ITEMS1.slice()).forEach(([id, l, k]) => pool.appendChild(chip(id, l, k)));
+const zones1 = [...document.querySelectorAll('#g1 .zone')];
+Game.dragDrop([...pool.children], zones1, (c, z) => {
+  if (c.dataset.k === z.dataset.z) {
+    c.classList.add('ok'); z.appendChild(c); done1++; Game.add(10); Game.beep(true);
+    document.getElementById('p1').style.width = (done1 / ITEMS1.length * 100) + '%';
+    if (done1 === ITEMS1.length) {
+      const st = miss1 === 0 ? '⭐⭐⭐' : miss1 < 3 ? '⭐⭐' : '⭐';
+      const r = document.getElementById('r1'); r.classList.remove('hidden');
+      r.innerHTML = `<span class="stars">${st}</span><br>أحسنت! المخلوقات الحية <b>تنمو وتتغذى وتحتاج إلى الماء والهواء</b>، أما الصخرة والماء والتربة والهواء والكرسي فهي أشياء غير حية.`;
+      Game.badge('life', 'مستكشف الحياة'); Game.speak('أحسنت! المخلوقات الحية تنمو وتتغذى وتحتاج إلى الماء والهواء');
+    }
+  } else {
+    miss1++; c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); Game.beep(false);
+    Game.toast(c.dataset.k === 'live' ? 'فكّر: هل ' + c.textContent.trim() + ' ينمو ويتغذى؟' : 'فكّر: هل ' + c.textContent.trim() + ' ينمو أو يأكل؟');
+  }
+});
+// ------- اللعبة ٢
+const ITEMS2 = [['sun','ضوء الشمس',1],['water','الماء',1],['wind','الهواء',1],['grasshopper','حشرة',0],['rock','صخرة',0],['hen','دجاجة',0]];
+const pool2 = document.getElementById('pool2'); let fed = 0;
+Game.shuffle(ITEMS2.slice()).forEach(([id, l, k]) => pool2.appendChild(chip(id, l, k)));
+Game.dragDrop([...pool2.children], [document.querySelector('.leafbox')], (c) => {
+  if (c.dataset.k === '1') {
+    c.classList.add('ok'); c.style.visibility = 'hidden'; fed++; Game.add(10); Game.beep(true);
+    document.getElementById('got').insertAdjacentHTML('beforeend', `<img src="${IMG(c.dataset.id)}" alt="">`);
+    if (fed === 3) {
+      document.querySelector('.leafbox').classList.add('fed');
+      const r = document.getElementById('r2'); r.classList.remove('hidden');
+      r.innerHTML = `<span class="stars">🍃✨</span><br>رائع! استخدمت الورقة <b>ضوء الشمس والماء والهواء</b> فصنعت الغذاء. لذلك نسمّي النبات <b>مُنتِجاً</b>: إنه يصنع غذاءه بنفسه.`;
+      Game.badge('chef', 'طاهي الورقة'); Game.speak('رائع! النبات يصنع غذاءه بنفسه من ضوء الشمس والماء والهواء. لذلك نسميه منتجاً');
+    }
+  } else { c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); Game.beep(false); Game.toast('النبات لا يأكل ' + c.textContent.trim() + '! إنه يصنع غذاءه بنفسه.'); }
+});
+</script>
+</body>
+</html>

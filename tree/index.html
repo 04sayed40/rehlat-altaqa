@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسار الشجرة 🌳 – تحدّي خليج توبلي</title>
+<link rel="icon" href="../assets/img/badge_tree.webp">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/common.js"></script>
+<style>
+  .pyr{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px 0}
+  .lv{display:flex;align-items:center;justify-content:center;gap:10px;border:3px solid var(--ink);border-radius:14px;min-height:96px;padding:4px 10px;position:relative}
+  .lv .lbl{font-family:"Baloo";font-size:15px;min-width:110px;text-align:center}
+  .lv .en{font-family:"Baloo";background:var(--sun);border:2px solid var(--ink);border-radius:20px;padding:0 10px;font-size:15px}
+  .lv .drop{width:110px;min-height:84px;border:2px dashed var(--ink2);border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.7)}
+  .lv .drop.over{background:#fff3c4}
+  .pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+  .scen button{font-family:"Tajawal";font-size:16px;text-align:right;border:2px solid #e2cfa9;background:#fff;border-radius:14px;padding:10px;cursor:pointer}
+  .scen button.on{border-color:var(--ink);background:#fff3c4}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../">🏠 رحلة الطاقة</a><div class="score">⭐ <b data-points>0</b></div></div>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="pill tag-tree">المسار الثالث • المستوى المرتفع (أكثر من ٧٥) • محتوى إثرائي</span>
+      <h1>مسار الشجرة 🌳 – تحدّي خليج توبلي</h1>
+      <div class="mascot"><img src="../assets/img/bulbul_point.webp" alt="">
+        <div class="bubble">أنت جاهز لتحدٍّ أكبر! سنستكشف بيئة بحرينية حقيقية: <b>غابات القرم في خليج توبلي</b>، ونكتشف لماذا <b>تقلّ الطاقة</b> كلما صعدنا في السلسلة، وكيف <b>يؤثر الإنسان</b> في الشبكة.</div></div>
+    </div>
+    <img src="../assets/img/badge_tree.webp" alt="شارة مسار الشجرة" style="width:220px;margin:auto">
+  </div>
+
+  <section class="card">
+    <h2>المهمة ١: رحلة الواقع الافتراضي ٣٦٠° 🥽</h2>
+    <p>ادخل إلى ساحل القرم في خليج توبلي بتقنية الواقع الافتراضي. انظر حولك (٣٦٠°) واضغط على <b>النقاط المضيئة</b> لتجمع <b>٦ بطاقات علمية</b>، ثم ارسم الشبكة الغذائية التي اكتشفتها.</p>
+    <a class="btn teal" href="../vr/">🥽 ادخل خليج توبلي (VR 360°)</a>
+  </section>
+
+  <section class="card" id="pyr">
+    <h2>المهمة ٢: ابنِ هرم الطاقة 🔺</h2>
+    <p>اسحب كل مخلوق إلى مستواه في الهرم. لاحظ الطاقة المتبقية في كل مستوى: <b>لا ينتقل إلا جزء صغير (نحو العُشر)</b> من الطاقة إلى المستوى التالي، لأن كل مخلوق يستخدم معظم طاقته في الحركة والنمو والتنفّس.</p>
+    <div class="pyr" id="levels"></div>
+    <div class="pool" id="pool5"></div>
+    <div id="r5" class="bubble hidden" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card" id="sc">
+    <h2>المهمة ٣: أنت حارس البيئة 🛡️</h2>
+    <p>اختر ما يحدث في خليج توبلي، ثم توقّع أثره على الشبكة قبل أن تقرأ النتيجة.</p>
+    <div class="scen" id="scen"></div>
+    <div id="r6" class="bubble hidden" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card soft">
+    <h2>شارات المسار</h2>
+    <div class="badge-row">
+      <div class="badge" data-id="vr"><img src="../assets/img/icon_vr.webp" alt="">مستكشف القرم</div>
+      <div class="badge" data-id="pyramid"><img src="../assets/img/badge_tree.webp" alt="">مهندس الهرم</div>
+      <div class="badge" data-id="guard"><img src="../assets/img/mangrove.webp" alt="">حارس البيئة</div>
+    </div>
+    <p><a class="btn small teal" href="https://docs.google.com/forms/d/e/1FAIpQLSdGGikSUxdnfO3NMVwwLplIt4ynOGeE9EgWzqLeMgcvYVJXUQ/viewform" target="_blank">📝 تقييم مسار الشجرة</a>
+      ثم <a class="btn small green" href="../ar/">⚡ واجهة الهدف: بركة الطاقة</a></p>
+  </section>
+  <p class="foot">مقرر TCIT419 • درس السلاسل والشبكات الغذائية – العلوم للصف الثالث الابتدائي (مملكة البحرين)</p>
+</div>
+<script>
+const IMG = n => `../assets/img/${n}.webp`;
+const LV = [ // من القمة إلى القاعدة
+  { k: 3, t: 'مستهلك ثالث (قمة الهرم)', e: '١٠ وحدات', w: 46, col: '#f4d9cf', id: 'falcon', ar: 'الصقر' },
+  { k: 2, t: 'مستهلك ثانٍ', e: '١٠٠ وحدة', w: 62, col: '#fbe7c2', id: 'heron', ar: 'مالك الحزين' },
+  { k: 1, t: 'مستهلك أول', e: '١٠٠٠ وحدة', w: 80, col: '#e5f1d6', id: 'crab', ar: 'السرطان' },
+  { k: 0, t: 'المنتِج (قاعدة الهرم)', e: '١٠٠٠٠ وحدة', w: 100, col: '#d3ead8', id: 'mangrove', ar: 'شجرة القرم' }
+];
+const L = document.getElementById('levels');
+LV.forEach(l => L.insertAdjacentHTML('beforeend', `<div class="lv" style="width:${l.w}%;background:${l.col}"><span class="lbl">${l.t}</span><div class="drop" data-k="${l.k}"></div><span class="en">⚡ ${l.e}</span></div>`));
+const pool = document.getElementById('pool5'); let d5 = 0;
+Game.shuffle(LV.slice()).forEach(l => { const c = document.createElement('div'); c.className = 'chip'; c.dataset.k = l.k; c.innerHTML = `<img src="${IMG(l.id)}" alt="">${l.ar}`; pool.appendChild(c); });
+Game.dragDrop([...pool.children], [...document.querySelectorAll('.drop')], (c, z) => {
+  if (c.dataset.k === z.dataset.k) { c.classList.add('ok'); z.appendChild(c); d5++; Game.add(15); Game.beep(true);
+    if (d5 === 4) { const r = document.getElementById('r5'); r.classList.remove('hidden');
+      r.innerHTML = `<span class="stars">🔺⭐</span><br><b>لماذا قاعدة الهرم عريضة وقمته ضيقة؟</b> لأن أشجار القرم تحصل على ١٠٠٠٠ وحدة من طاقة الشمس، لكن السرطان يحصل على نحو ١٠٠٠ فقط، ومالك الحزين على ١٠٠، والصقر على ١٠. لذلك يكون عدد المنتِجات كبيراً، وعدد المفترسات في القمة قليلاً.`;
+      Game.badge('pyramid', 'مهندس الهرم'); Game.speak('كلما صعدنا في الهرم، قلّت الطاقة. لذلك عدد المفترسات في القمة قليل.'); }
+  } else { c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); Game.beep(false); Game.toast('تذكّر: المنتِج في القاعدة، والمفترس الأخير في القمة'); }
+});
+const SC = [
+  ['🪓 قطع أشجار القرم لبناء منازل', 'تفقد السرطانات والأسماك الصغيرة غذاءها ومأواها، فيقلّ عددها، ثم يقلّ غذاء مالك الحزين والصقر. <b>المنتِج أساس الشبكة كلها.</b>'],
+  ['🧴 رمي النفايات البلاستيكية في الخليج', 'قد تبتلع الأسماك والسلاحف قطع البلاستيك فتمرض، ويتلوث الماء فتضعف الطحالب. يصل الضرر إلى كل من يتغذى عليها.'],
+  ['🎣 صيد كل الأسماك الصغيرة', 'يجوع مالك الحزين والفلامنغو والأسماك الكبيرة، وقد تزداد الطحالب كثيراً لأن من يأكلها قلّ.'],
+  ['🌱 زراعة أشجار القرم وتنظيف الساحل', 'يزداد الغذاء والمأوى، فتعود السرطانات والأسماك والطيور. <b>حماية المنتِجات تحمي الشبكة كلها.</b> 💚']
+];
+const S = document.getElementById('scen'); const seen = new Set();
+SC.forEach(([q, a], i) => { const b = document.createElement('button'); b.innerHTML = q; b.onclick = () => {
+  document.querySelectorAll('#scen button').forEach(x => x.classList.toggle('on', x === b));
+  const r = document.getElementById('r6'); r.classList.remove('hidden');
+  r.innerHTML = `🤔 <b>توقّع أولاً:</b> من يتأثر؟ <button class="btn small" id="rv">اكشف</button>`;
+  document.getElementById('rv').onclick = () => { r.innerHTML = a; seen.add(i); Game.add(10); if (seen.size === 4) Game.badge('guard', 'حارس البيئة'); };
+}; S.appendChild(b); });
+</script>
+</body>
+</html>

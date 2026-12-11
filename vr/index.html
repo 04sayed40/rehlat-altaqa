@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>خليج توبلي ٣٦٠° – رحلة واقع افتراضي</title>
+<link rel="icon" href="../assets/img/icon_vr.webp">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+<script src="../assets/js/common.js"></script>
+<style>
+  body{overflow:hidden;height:100vh}
+  #hud{position:fixed;top:8px;left:8px;right:8px;z-index:10;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+  #hud>*{pointer-events:auto}
+  #found{background:rgba(255,248,234,.95);border:3px solid var(--ink);border-radius:18px;padding:4px 12px;font-family:"Baloo";font-size:17px}
+  #info{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:12;width:min(560px,94vw);background:rgba(255,248,234,.98);border:3px solid var(--ink);border-radius:22px;box-shadow:var(--shadow);padding:12px 16px;display:flex;gap:12px;align-items:center}
+  #info img{width:96px;flex:none}
+  #info h3{margin:0}
+  #intro{position:fixed;inset:0;z-index:20;background:rgba(29,42,36,.72);display:flex;align-items:center;justify-content:center;padding:14px}
+  #intro .card{max-width:560px}
+  #final{position:fixed;inset:0;z-index:20;background:rgba(29,42,36,.72);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+  .opt{display:block;width:100%;text-align:right;font-family:"Tajawal";font-size:17px;border:2px solid #e2cfa9;background:#fff;border-radius:14px;padding:8px 12px;margin:6px 0;cursor:pointer}
+  .opt.good{border-color:var(--leaf);background:#eef8e4}.opt.bad{border-color:var(--coral);background:#fde9e4}
+</style>
+</head>
+<body>
+<a-scene renderer="antialias:true" vr-mode-ui="enabled:true" loading-screen="dotsColor:#4a3320;backgroundColor:#fff8ea" cursor="rayOrigin:mouse" raycaster="objects:.hot">
+  <a-assets><img id="pano" src="../assets/img/pano_tubli.jpg" crossorigin="anonymous"></a-assets>
+  <a-sky src="#pano"></a-sky>
+  <a-entity id="hots"></a-entity>
+  <a-entity camera look-controls="reverseMouseDrag:false" position="0 1.6 0">
+    <a-entity cursor="fuse:true;fuseTimeout:1600" raycaster="objects:.hot" position="0 0 -1" geometry="primitive:ring;radiusInner:0.012;radiusOuter:0.02" material="color:#fff8ea;shader:flat" animation__fuse="property:scale;startEvents:fusing;from:1 1 1;to:0.4 0.4 0.4;dur:1600" animation__leave="property:scale;startEvents:mouseleave;to:1 1 1;dur:150"></a-entity>
+  </a-entity>
+</a-scene>
+
+<div id="hud">
+  <a class="btn small ghost" href="../tree/">⬅ مسار الشجرة</a>
+  <div id="found">🃏 البطاقات: <span id="cnt">0</span> / 6</div>
+</div>
+<div id="info" class="hidden"><img id="iimg" src="" alt=""><div><h3 id="ititle"></h3><div id="itext"></div></div></div>
+
+<div id="intro"><div class="card">
+  <div class="mascot"><img src="../assets/img/bulbul_wave.webp" alt=""><div class="bubble">أهلاً بك في <b>غابات القرم بخليج توبلي</b> في البحرين! انظر حولك ٣٦٠°.</div></div>
+  <ol class="steps">
+    <li>اسحب الصورة بإصبعك أو حرّك الجوال حولك لتنظر في كل الاتجاهات.</li>
+    <li>اضغط على <b>النقاط الذهبية المضيئة</b> (أو انظر إليها ثانيتين داخل النظارة) لتكشف بطاقة علمية.</li>
+    <li>اجمع البطاقات الست، ثم أجب عن تحدّي الشبكة.</li>
+    <li>لتجربة النظارة: اضغط زر <b>VR</b> أسفل الشاشة وضع الجوال في نظارة كرتونية.</li>
+  </ol>
+  <button class="btn green" onclick="document.getElementById('intro').remove()">🥽 ابدأ الرحلة</button>
+</div></div>
+
+<div id="final" class="hidden"><div class="card" style="max-width:600px">
+  <h2>🏆 تحدّي شبكة خليج توبلي</h2>
+  <p id="fq"></p><div id="fo"></div><div id="ff"></div>
+</div></div>
+
+<script>
+// مواقع النقاط على صورة البانوراما (بالبكسل في صورة 2880×1440)
+const HOT = [
+  { id: 'mangrove', u: 157, v: 735, t: 'شجرة القرم (منتِج)', x: 'تصنع غذاءها من ضوء الشمس. جذورها في الماء مأوى للأسماك والسرطانات، وأوراقها المتساقطة غذاء لكثير من المخلوقات.' },
+  { id: 'crab', u: 1934, v: 942, t: 'سرطان الكمان (مستهلك أول)', x: 'يتغذى على أوراق القرم المتساقطة والطحالب في الطين، وهو غذاء للطيور.' },
+  { id: 'flamingo', u: 900, v: 860, t: 'الفلامنغو (مستهلك)', x: 'يُصفّي الماء بمنقاره ليأكل الطحالب والروبيان الصغير؛ لونه الوردي يأتي من غذائه!' },
+  { id: 'heron', u: 1480, v: 1005, t: 'مالك الحزين (مستهلك ثانٍ)', x: 'يقف بصبر ثم يصطاد الأسماك الصغيرة والسرطانات.' },
+  { id: 'falcon', u: 1149, v: 423, t: 'الصقر (مستهلك في قمة الشبكة)', x: 'يصطاد الطيور الصغيرة. لا يأكله أحد هنا، لكنه يتأثر إذا قلّ غذاؤه.' },
+  { id: 'bottle', u: 2430, v: 1253, t: 'زجاجة بلاستيكية! (أثر الإنسان)', x: 'النفايات تلوّث الماء وقد تبتلعها الأسماك والسلاحف. حماية الشبكة تبدأ منّا.', img: 'bulbul_think' }
+];
+const R = 8, W = 2880, H = 1440;
+const holder = document.getElementById('hots'); const got = new Set();
+HOT.forEach(h => {
+  // a-sky يعكس المحور x: الاتجاه لنقطة (u) هو (cos 2πu ، sin 2πu)
+  const lon = (h.u / W) * 2 * Math.PI, lat = (.5 - h.v / H) * Math.PI;
+  const x = R * Math.cos(lat) * Math.cos(lon), y = R * Math.sin(lat) + 1.6, z = R * Math.cos(lat) * Math.sin(lon);
+  const e = document.createElement('a-entity');
+  e.setAttribute('position', `${x} ${y} ${z}`); e.setAttribute('look-at', '[camera]');
+  e.innerHTML = `<a-circle class="hot" radius="0.42" material="color:#ffd23f;opacity:0.55;shader:flat;transparent:true" animation="property:scale;dir:alternate;dur:900;loop:true;to:1.25 1.25 1.25"></a-circle>
+                 <a-ring radius-inner="0.42" radius-outer="0.5" material="color:#fff8ea;shader:flat"></a-ring>`;
+  e.querySelector('.hot').addEventListener('click', () => open(h));
+  holder.appendChild(e);
+});
+// مكوّن بسيط ليواجه الكاميرا
+AFRAME.registerComponent('look-at', { schema: { type: 'selector' }, tick() { const c = this.data || document.querySelector('[camera]'); if (c) this.el.object3D.lookAt(c.object3D.getWorldPosition(new AFRAME.THREE.Vector3())); } });
+function open(h) {
+  document.getElementById('info').classList.remove('hidden');
+  document.getElementById('iimg').src = '../assets/img/' + (h.img || h.id) + '.webp';
+  document.getElementById('ititle').textContent = h.t; document.getElementById('itext').textContent = h.x;
+  Game.speak(h.t + '. ' + h.x);
+  if (!got.has(h.id)) { got.add(h.id); Game.add(10); Game.beep(true); document.getElementById('cnt').textContent = got.size;
+    if (got.size === HOT.length) setTimeout(finale, 2500); }
+}
+const Q = [
+  ['ما المنتِج في شبكة خليج توبلي؟', ['أشجار القرم', 'الصقر', 'سرطان الكمان'], 0, 'صحيح! القرم يصنع غذاءه من ضوء الشمس.'],
+  ['أيُّ سلسلة صحيحة؟', ['القرم ← السرطان ← مالك الحزين', 'مالك الحزين ← السرطان ← القرم', 'السرطان ← القرم ← الصقر'], 0, 'ممتاز! تبدأ من المنتِج وتنتهي بالمستهلك.'],
+  ['إذا قُطعت أشجار القرم، فأول من يتأثر:', ['السرطانات والأسماك الصغيرة', 'الصقر فقط', 'لا أحد'], 0, 'أحسنت! فقدت غذاءها ومأواها، ثم يتأثر من يأكلها.']
+];
+let qi = 0;
+function finale() { document.getElementById('final').classList.remove('hidden'); ask(); Game.badge('vr', 'مستكشف القرم'); }
+function ask() {
+  const [q, o, c, fb] = Q[qi]; document.getElementById('fq').innerHTML = `<b>${qi + 1}/3:</b> ${q}`; const box = document.getElementById('fo'); box.innerHTML = ''; document.getElementById('ff').innerHTML = '';
+  o.forEach((t, i) => { const b = document.createElement('button'); b.className = 'opt'; b.textContent = t; b.onclick = () => {
+    b.classList.add(i === c ? 'good' : 'bad'); Game.beep(i === c);
+    if (i === c) { Game.add(10); document.getElementById('ff').innerHTML = `<p>✔ ${fb}</p>` + (qi < 2 ? '<button class="btn small" id="nx">التالي ⬅</button>' : '<p>🏆 أنهيت الرحلة! ارجع إلى <a href="../tree/">مسار الشجرة</a> لتبني هرم الطاقة.</p>');
+      if (qi < 2) document.getElementById('nx').onclick = () => { qi++; ask(); }; }
+    else document.getElementById('ff').innerHTML = '<p>✖ فكّر مرة أخرى: من يصنع غذاءه؟ ومن يأكل من؟</p>';
+  }; box.appendChild(b); });
+}
+</script>
+</body>
+</html>
