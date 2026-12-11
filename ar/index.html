@@ -16,10 +16,10 @@
   #ui{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px;pointer-events:none}
   #ui .panel{pointer-events:auto;max-width:640px;margin:0 auto;background:rgba(255,248,234,.97);border:3px solid var(--ink);border-radius:22px;box-shadow:var(--shadow);padding:10px 12px}
   .tabs{display:flex;gap:6px;margin-bottom:8px}
-  .tabs button{flex:1;font-family:"Marhey";font-size:17px;border:2px solid var(--ink);background:#fff;border-radius:14px 5px 14px 5px;padding:4px 2px;cursor:pointer}
+  .tabs button{flex:1;font-family:"Lalezar";font-size:17px;border:2px solid var(--ink);background:#fff;border-radius:14px 5px 14px 5px;padding:4px 2px;cursor:pointer}
   .tabs button.on{background:var(--sun)}
   .row{display:flex;flex-wrap:wrap;gap:6px}
-  .row button{font-family:"Marhey";font-size:15px;border:2px solid #d9c39a;background:#fff;border-radius:14px;padding:2px 10px;cursor:pointer}
+  .row button{font-family:"Lalezar";font-size:15px;border:2px solid #d9c39a;background:#fff;border-radius:14px;padding:2px 10px;cursor:pointer}
   .row button.on{border-color:var(--ink);background:#fff3c4}
   #msg{font-size:16.5px;line-height:1.6;margin-top:6px;max-height:30vh;overflow:auto}
   #msg li{margin:2px 0}
@@ -27,7 +27,7 @@
   .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-left:4px;vertical-align:middle}
   #top{position:fixed;top:8px;right:8px;left:8px;z-index:21;display:flex;justify-content:space-between;pointer-events:none}
   #top>*{pointer-events:auto}
-  #scanhint{position:fixed;top:30%;left:50%;transform:translateX(-50%);z-index:15;background:rgba(0,0,0,.55);color:#fff;padding:10px 18px;border-radius:20px;font-family:"Marhey";font-size:18px;text-align:center}
+  #scanhint{position:fixed;top:30%;left:50%;transform:translateX(-50%);z-index:15;background:rgba(0,0,0,.55);color:#fff;padding:10px 18px;border-radius:20px;font-family:"Lalezar";font-size:18px;text-align:center}
   a-scene{position:fixed!important;inset:0}
 </style>
 </head>
@@ -50,9 +50,9 @@
       <ol class="steps">
         <li>اضغط «ابدأ الآن» واسمح باستخدام الكاميرا: ستظهر شبكة البركة أمامك في الفصل. حرّك الجوال لتنظر حولها.</li>
         <li>(اختياري) لتثبيت الشبكة على الورق: اختر «ثبّت على بطاقة البركة» ووجّه الكاميرا نحو البطاقة.</li>
-        <li><b>⚡ تدفّق الطاقة:</b> راقب النقاط الذهبية؛ إنها الطاقة تنتقل من الشمس إلى المخلوقات.</li>
-        <li><b>🔗 السلاسل:</b> اختر سلسلة وتتبّعها من المنتِج إلى المستهلك الأخير.</li>
-        <li><b>❓ ماذا لو؟</b> أخفِ مخلوقاً، <u>توقّع</u> مع زميلك من يتأثر، ثم اضغط «اكشف» وقارن.</li>
+        <li><b>تدفّق الطاقة:</b> راقب النقاط الذهبية؛ إنها الطاقة تنتقل من الشمس إلى المخلوقات.</li>
+        <li><b>السلاسل:</b> اختر سلسلة وتتبّعها من المنتِج إلى المستهلك الأخير.</li>
+        <li><b>ماذا لو؟</b> أخفِ مخلوقاً، <u>توقّع</u> مع زميلك من يتأثر، ثم اضغط «اكشف» وقارن.</li>
       </ol>
       <div class="row" style="gap:12px;align-items:center">
         <button class="btn green" id="go-live"><img class="ico" src="../assets/img/icon_ar.webp" alt="">ابدأ الآن – واقع معزز مباشر</button>
@@ -66,9 +66,9 @@
 
 <div id="top" class="hidden">
   <a class="btn small ghost" href="../"><img class="ico" src="../assets/img/bulbul_wave.webp" alt="">الرئيسية</a>
-  <span class="btn small ghost">⭐ <span data-points>0</span></span>
+  <span class="btn small ghost"><span data-points>0</span></span>
 </div>
-<div id="scanhint" class="hidden">🔍 وجّه الكاميرا نحو بطاقة البركة</div>
+<div id="scanhint" class="hidden">وجّه الكاميرا نحو بطاقة البركة</div>
 
 <div id="ui" class="hidden">
   <div class="panel"><button id="fold" title="تصغير" style="float:left;border:2px solid var(--ink);background:#fff;border-radius:12px;font-size:16px;cursor:pointer">▾</button>
@@ -117,7 +117,7 @@ function launch(cam) {
     $('#scanhint').classList.remove('hidden');
     sc.addEventListener('renderstart', () => {
       const a = document.querySelector('#anchor');
-      a.addEventListener('targetFound', () => { $('#scanhint').classList.add('hidden'); Game.toast('رائع! ظهرت شبكة البركة 🎉'); });
+      a.addEventListener('targetFound', () => { $('#scanhint').classList.add('hidden'); Game.toast('رائع! ظهرت شبكة البركة '); });
       a.addEventListener('targetLost', () => $('#scanhint').classList.remove('hidden'));
     });
     sc.addEventListener('arError', () => { Game.toast('تعذّر تشغيل الكاميرا – جرّب «عرض بدون كاميرا»', 4500); });
@@ -134,7 +134,7 @@ $('#go-live').onclick = async () => {
   try { if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission(); } catch (e) {}
   try { await startVideo(); } catch (e) { Game.toast('تعذّر تشغيل الكاميرا – سنعرض الشبكة بدون كاميرا', 4000); return launch(false); }
   launch('live');
-  setTimeout(() => Game.toast('حرّك الجوال حولك… الشبكة أمامك! 🎉'), 1200);
+  setTimeout(() => Game.toast('حرّك الجوال حولك… الشبكة أمامك! '), 1200);
   const rc = document.createElement('button'); rc.className = 'btn small ghost'; rc.textContent = 'أعِد الشبكة أمامي';
   rc.onclick = () => { const c = document.querySelector('[camera]').object3D; const d = new AFRAME.THREE.Vector3(); c.getWorldDirection(d);
     const p = document.querySelector('#place'); p.object3D.position.set(-d.x * 1.7, 1.5, -d.z * 1.7); p.object3D.lookAt(0, 1.5, 0); };
@@ -144,7 +144,7 @@ $('#go-prev').onclick = () => launch(false);
 const _m = new URLSearchParams(location.search).get('mode'); if (_m === 'preview') launch(false); if (_m === 'live') $('#go-live').click();
 
 const MSG = {
-  flow: `<b>تدفّق الطاقة:</b> النقاط الذهبية هي الطاقة. من أين تبدأ؟ إلى أين تذهب أولاً؟ <br>👀 لاحظ: كل سهم يشير <b>من الغذاء إلى من يأكله</b>.
+  flow: `<b>تدفّق الطاقة:</b> النقاط الذهبية هي الطاقة. من أين تبدأ؟ إلى أين تذهب أولاً؟ <br>لاحظ: كل سهم يشير <b>من الغذاء إلى من يأكله</b>.
          <div class="legend"><span><i style="background:#ffd23f"></i>طاقة</span><span><i style="background:#4a3320"></i>سهم: «يُؤكل من قِبل»</span></div>`,
   chain: `<b>تتبّع سلسلة غذائية:</b> اختر سلسلة، واقرأها بصوت مرتفع لزميلك، ثم حدّد: المنتِج، والمستهلك الأول، والمستهلك الأخير.`,
   whatif: `<b>ماذا لو اختفى؟</b> اختر مخلوقاً لإخفائه. <u>قبل الكشف</u>: فكّر وحدك (٣٠ ثانية)، ثم ناقش زميلك: من سيتأثر؟ ولماذا؟`
@@ -171,8 +171,8 @@ function pickChain(i, btn) {
 }
 function pickRemove(id, btn) {
   mark(btn); const r = web.remove(id);
-  $('#msg').innerHTML = `أخفيتَ <b>${NODES[id].ar}</b> (${NODES[id].role}).<br>🤔 <b>توقّع أولاً:</b> من سيتأثر مباشرة؟ ومن قد يزداد عدده؟ ناقش زميلك…
-     <div style="margin-top:6px"><button class="btn small" id="rev">👁️ اكشف النتيجة</button></div>`;
+  $('#msg').innerHTML = `أخفيتَ <b>${NODES[id].ar}</b> (${NODES[id].role}).<br><b>توقّع أولاً:</b> من سيتأثر مباشرة؟ ومن قد يزداد عدده؟ ناقش زميلك…
+     <div style="margin-top:6px"><button class="btn small" id="rev">اكشف النتيجة</button></div>`;
   $('#rev').onclick = () => {
     web.reveal();
     $('#msg').innerHTML = `<b>إذا اختفى ${NODES[id].ar}:</b><ul style="margin:4px 0;padding-right:18px">${r.lines.map(l => `<li>${l}</li>`).join('')}</ul>

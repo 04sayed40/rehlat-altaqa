@@ -11,7 +11,7 @@
   body{overflow:hidden;height:100vh}
   #hud{position:fixed;top:8px;left:8px;right:8px;z-index:10;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
   #hud>*{pointer-events:auto}
-  #found{background:rgba(255,248,234,.95);border:3px solid var(--ink);border-radius:18px;padding:4px 12px;font-family:"Marhey";font-size:17px}
+  #found{background:rgba(255,248,234,.95);border:3px solid var(--ink);border-radius:18px;padding:4px 12px;font-family:"Lalezar";font-size:17px}
   #info{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:12;width:min(560px,94vw);background:rgba(255,248,234,.98);border:3px solid var(--ink);border-radius:22px;box-shadow:var(--shadow);padding:12px 16px;display:flex;gap:12px;align-items:center}
   #info img{width:96px;flex:none}
   #info h3{margin:0}
@@ -34,7 +34,7 @@
 
 <div id="hud">
   <a class="btn small ghost" href="../tree/"><img class="ico" src="../assets/img/badge_tree.webp" alt="">مسار الشجرة</a>
-  <div id="found">🃏 البطاقات: <span id="cnt">0</span> / 6</div>
+  <div id="found">البطاقات: <span id="cnt">0</span> / 6</div>
 </div>
 <div id="info" class="hidden"><img id="iimg" src="" alt=""><div><h3 id="ititle"></h3><div id="itext"></div></div></div>
 
@@ -98,9 +98,9 @@ function ask() {
   const [q, o, c, fb] = Q[qi]; document.getElementById('fq').innerHTML = `<b>${qi + 1}/3:</b> ${q}`; const box = document.getElementById('fo'); box.innerHTML = ''; document.getElementById('ff').innerHTML = '';
   o.forEach((t, i) => { const b = document.createElement('button'); b.className = 'opt'; b.textContent = t; b.onclick = () => {
     b.classList.add(i === c ? 'good' : 'bad'); Game.beep(i === c);
-    if (i === c) { Game.add(10); document.getElementById('ff').innerHTML = `<p>✔ ${fb}</p>` + (qi < 2 ? '<button class="btn small" id="nx">التالي ⬅</button>' : '<p>🏆 أنهيت الرحلة! ارجع إلى <a href="../tree/">مسار الشجرة</a> لتبني هرم الطاقة.</p>');
+    if (i === c) { Game.add(10); document.getElementById('ff').innerHTML = `<p>${fb}</p>` + (qi < 2 ? '<button class="btn small" id="nx">التالي </button>' : '<p>أنهيت الرحلة! ارجع إلى <a href="../tree/">مسار الشجرة</a> لتبني هرم الطاقة.</p>');
       if (qi < 2) document.getElementById('nx').onclick = () => { qi++; ask(); }; }
-    else document.getElementById('ff').innerHTML = '<p>✖ فكّر مرة أخرى: من يصنع غذاءه؟ ومن يأكل من؟</p>';
+    else document.getElementById('ff').innerHTML = '<p>فكّر مرة أخرى: من يصنع غذاءه؟ ومن يأكل من؟</p>';
   }; box.appendChild(b); });
 }
 </script>

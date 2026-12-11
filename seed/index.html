@@ -20,7 +20,7 @@
 </style>
 </head>
 <body>
-<div class="topbar"><a href="../"><img class="ico" src="../assets/img/bulbul_wave.webp" alt=""> رحلة الطاقة</a><div class="score">⭐ <b data-points>0</b></div></div>
+<div class="topbar"><a href="../"><img class="ico" src="../assets/img/bulbul_wave.webp" alt=""> رحلة الطاقة</a><div class="score"><img src="../assets/img/star.svg" alt="" style="width:26px"> <b data-points>0</b></div></div>
 <div class="wrap">
   <div class="hero">
     <div>
@@ -80,7 +80,7 @@ Game.dragDrop([...pool.children], zones1, (c, z) => {
     c.classList.add('ok'); z.appendChild(c); done1++; Game.add(10); Game.beep(true);
     document.getElementById('p1').style.width = (done1 / ITEMS1.length * 100) + '%';
     if (done1 === ITEMS1.length) {
-      const st = miss1 === 0 ? '⭐⭐⭐' : miss1 < 3 ? '⭐⭐' : '⭐';
+      const st = Game.stars(miss1 === 0 ? 3 : miss1 < 3 ? 2 : 1);
       const r = document.getElementById('r1'); r.classList.remove('hidden');
       r.innerHTML = `<span class="stars">${st}</span><br>أحسنت! المخلوقات الحية <b>تنمو وتتغذى وتحتاج إلى الماء والهواء</b>، أما الصخرة والماء والتربة والهواء والكرسي فهي أشياء غير حية.`;
       Game.badge('life', 'مستكشف الحياة'); Game.speak('أحسنت! المخلوقات الحية تنمو وتتغذى وتحتاج إلى الماء والهواء');
@@ -101,7 +101,7 @@ Game.dragDrop([...pool2.children], [document.querySelector('.leafbox')], (c) => 
     if (fed === 3) {
       document.querySelector('.leafbox').classList.add('fed');
       const r = document.getElementById('r2'); r.classList.remove('hidden');
-      r.innerHTML = `<span class="stars">🍃✨</span><br>رائع! استخدمت الورقة <b>ضوء الشمس والماء والهواء</b> فصنعت الغذاء. لذلك نسمّي النبات <b>مُنتِجاً</b>: إنه يصنع غذاءه بنفسه.`;
+      r.innerHTML = `<span class="stars">${Game.stars(3)}</span><br>رائع! استخدمت الورقة <b>ضوء الشمس والماء والهواء</b> فصنعت الغذاء. لذلك نسمّي النبات <b>مُنتِجاً</b>: إنه يصنع غذاءه بنفسه.`;
       Game.badge('chef', 'طاهي الورقة'); Game.speak('رائع! النبات يصنع غذاءه بنفسه من ضوء الشمس والماء والهواء. لذلك نسميه منتجاً');
     }
   } else { c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); Game.beep(false); Game.toast('النبات لا يأكل ' + c.textContent.trim() + '! إنه يصنع غذاءه بنفسه.'); }

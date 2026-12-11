@@ -10,7 +10,7 @@ const Game = (() => {
   }
   function add(n) { state.points += n; save(state); render(); }
   function badge(id, label) {
-    if (!state.badges[id]) { state.badges[id] = 1; save(state); toast('🏅 حصلت على شارة: ' + label); }
+    if (!state.badges[id]) { state.badges[id] = 1; save(state); toast('حصلت على شارة: ' + label); }
     render();
   }
   let tt;
@@ -66,5 +66,6 @@ const Game = (() => {
   }
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   document.addEventListener('DOMContentLoaded', render);
-  return { add, badge, toast, speak, beep, dragDrop, shuffle, render, get state() { return state; } };
+  function stars(n) { const base = location.pathname.split('/').filter(Boolean).length > 1 ? '../' : ''; let h = ''; for (let i = 0; i < 3; i++) h += `<img src="${base}assets/img/star.svg" alt="" style="width:40px;margin:0 2px;opacity:${i < n ? 1 : .2}">`; return h; }
+  return { stars, add, badge, toast, speak, beep, dragDrop, shuffle, render, get state() { return state; } };
 })();

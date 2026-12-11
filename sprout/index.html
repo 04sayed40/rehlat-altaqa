@@ -12,7 +12,7 @@
   .zone h3{width:100%;margin:0;text-align:center;font-size:19px}
   .pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:110px}
   .chain{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;direction:rtl;margin:14px 0}
-  .slot{width:112px;min-height:128px;border:3px dashed var(--ink2);border-radius:18px;display:flex;align-items:center;justify-content:center;background:#fff;font-family:"Marhey";color:var(--ink2);font-size:15px;padding:4px}
+  .slot{width:112px;min-height:128px;border:3px dashed var(--ink2);border-radius:18px;display:flex;align-items:center;justify-content:center;background:#fff;font-family:"Lalezar";color:var(--ink2);font-size:15px;padding:4px}
   .slot.over{background:#fff3c4}.slot .chip{cursor:default}
   .arrow{font-size:34px;color:var(--sun-d);font-weight:bold}
   .tour{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center}
@@ -23,7 +23,7 @@
 </style>
 </head>
 <body>
-<div class="topbar"><a href="../"><img class="ico" src="../assets/img/bulbul_wave.webp" alt=""> رحلة الطاقة</a><div class="score">⭐ <b data-points>0</b></div></div>
+<div class="topbar"><a href="../"><img class="ico" src="../assets/img/bulbul_wave.webp" alt=""> رحلة الطاقة</a><div class="score"><img src="../assets/img/star.svg" alt="" style="width:26px"> <b data-points>0</b></div></div>
 <div class="wrap">
   <div class="hero">
     <div>
@@ -53,7 +53,7 @@
       <tr><td>النخيل والأعشاب</td><td><input placeholder="…" style="width:90%"></td><td><input style="width:90%"></td></tr>
       <tr><td>مخلوق آخر اكتشفته</td><td><input placeholder="…" style="width:90%"></td><td><input style="width:90%"></td></tr>
     </table>
-    <details style="margin-top:8px"><summary style="cursor:pointer;font-family:Marhey">💡 تلميح بُلبُل</summary>
+    <details style="margin-top:8px"><summary style="cursor:pointer;font-family:Lalezar">تلميح بُلبُل</summary>
       البجع يصطاد الأسماك (مستهلِك)، والفلامنغو يأكل الطحالب والروبيان الصغير من الماء (مستهلِك)، والنخيل والأعشاب تصنع غذاءها بنفسها (منتِج).</details>
   </section>
 
@@ -103,10 +103,10 @@ const p3 = document.getElementById('pool3'); let d3 = 0, m3 = 0;
 Game.shuffle(A.slice()).forEach(a => p3.appendChild(chip(...a)));
 Game.dragDrop([...p3.children], [...document.querySelectorAll('#g3 .zone')], (c, z) => {
   if (c.dataset.k === z.dataset.z) {
-    c.classList.add('ok'); z.appendChild(c); d3++; Game.add(10); Game.beep(true); Game.toast('✔ ' + c.textContent.trim() + ': ' + WHY[c.dataset.id]);
+    c.classList.add('ok'); z.appendChild(c); d3++; Game.add(10); Game.beep(true); Game.toast('' + c.textContent.trim() + ': ' + WHY[c.dataset.id]);
     document.getElementById('p3').style.width = (d3 / A.length * 100) + '%';
     if (d3 === A.length) { const r = document.getElementById('r3'); r.classList.remove('hidden');
-      r.innerHTML = `<span class="stars">${m3 ? (m3 < 3 ? '⭐⭐' : '⭐') : '⭐⭐⭐'}</span><br>كل هذه الحيوانات <b>مستهلِكات</b>: لا تصنع غذاءها، بل تحصل عليه من مخلوقات أخرى. بعضها يأكل النباتات، وبعضها يأكل الحيوانات، وبعضها يأكل الاثنين.`;
+      r.innerHTML = `<span class="stars">${Game.stars(m3 ? (m3 < 3 ? 2 : 1) : 3)}</span><br>كل هذه الحيوانات <b>مستهلِكات</b>: لا تصنع غذاءها، بل تحصل عليه من مخلوقات أخرى. بعضها يأكل النباتات، وبعضها يأكل الحيوانات، وبعضها يأكل الاثنين.`;
       Game.badge('sorter', 'خبير الغذاء'); }
   } else { m3++; c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); Game.beep(false); Game.toast('فكّر: ماذا يأكل ' + c.textContent.trim() + '؟'); }
 });
@@ -136,7 +136,7 @@ document.getElementById('check4').onclick = () => {
   if (ok === 4) {
     Game.add(20); Game.beep(true);
     const txt = ROUNDS[R].c.map(x => x[1]).join(' ← ');
-    r4.innerHTML = `✔ صحيح! <b>الشمس ← ${txt}</b><br>تبدأ السلسلة دائماً بالمنتِج، والسهم يشير من الغذاء إلى من يأكله.` + (R < 2 ? ' <button class="btn small" id="next">الجولة التالية ⬅</button>' : ' 🏆 أنهيت الجولات الثلاث!');
+    r4.innerHTML = `صحيح! <b>الشمس ← ${txt}</b><br>تبدأ السلسلة دائماً بالمنتِج، والسهم يشير من الغذاء إلى من يأكله.` + (R < 2 ? ' <button class="btn small" id="next">الجولة التالية </button>' : ' أنهيت الجولات الثلاث!');
     Game.speak('الشمس، ثم ' + ROUNDS[R].c.map(x => x[1]).join('، ثم '));
     if (R < 2) document.getElementById('next').onclick = () => { R++; round(); }; else Game.badge('chainer', 'بنّاء السلاسل');
   } else { Game.beep(false); r4.innerHTML = `صحّحت ${ok} من 4. ابدأ بالمخلوق الذي <b>يصنع غذاءه بنفسه</b>، ثم اسأل: «من يأكله؟»`; }
