@@ -88,18 +88,18 @@
 const $ = s => document.querySelector(s);
 let web = null, tab = 'flow', picked = null;
 function sceneHTML(cam) {
-  if (cam === 'live') return `<a-scene renderer="antialias:true;alpha:true" vr-mode-ui="enabled:false" device-orientation-permission-ui="enabled:true" style="background:transparent">
+  if (cam === 'live') return `<a-scene light="defaultLightsEnabled: false" renderer="antialias:true;alpha:true" vr-mode-ui="enabled:false" device-orientation-permission-ui="enabled:true" style="background:transparent">
        <a-entity id="rig"><a-entity camera position="0 1.6 0" look-controls="magicWindowTrackingEnabled:true;touchEnabled:true"></a-entity></a-entity>
-       <a-entity id="place" position="0 1.5 -1.7" scale="1 1 1"><a-entity id="web" food-web></a-entity></a-entity></a-scene>`;
+       <a-entity id="place" position="0 0.95 -1.45" scale="1 1 1"><a-entity id="web" food-web></a-entity></a-entity></a-scene>`;
   const card = `<a-image src="../assets/ar/target.jpg" width="1" height="${989/1056}" position="0 0 0" ${cam ? 'visible="false"' : ''}></a-image>`;
   const webEnt = `<a-entity id="web" food-web></a-entity>`;
   return cam
-    ? `<a-scene mindar-image="imageTargetSrc: ../assets/ar/target.mind; uiScanning: no; uiLoading: no; filterMinCF:0.0001; filterBeta: 0.001" color-space="sRGB" renderer="colorManagement: true; antialias: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    ? `<a-scene light="defaultLightsEnabled: false" mindar-image="imageTargetSrc: ../assets/ar/target.mind; uiScanning: no; uiLoading: no; filterMinCF:0.0001; filterBeta: 0.001" color-space="sRGB" renderer="colorManagement: true; antialias: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
          <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
-         <a-entity id="anchor" mindar-image-target="targetIndex: 0">${webEnt}</a-entity></a-scene>`
-    : `<a-scene renderer="antialias: true" vr-mode-ui="enabled: false" background="color: #f6ead0">
-         <a-entity camera position="0 -0.32 1.45" look-controls="enabled:false"></a-entity>
-         <a-entity id="spin" rotation="-8 0 0">${card}${webEnt}</a-entity></a-scene>`;
+         <a-entity id="anchor" mindar-image-target="targetIndex: 0"><a-entity rotation="90 0 0" scale="0.72 0.72 0.72">${webEnt}</a-entity></a-entity></a-scene>`
+    : `<a-scene light="defaultLightsEnabled: false" renderer="antialias: true" vr-mode-ui="enabled: false" background="color: #f6ead0">
+         <a-entity camera position="0 0.92 1.0" rotation="-43 0 0" look-controls="enabled:false"></a-entity>
+         <a-entity id="spin" position="0 0.06 -0.16" rotation="0 0 0">${webEnt}</a-entity></a-scene>`;
 }
 async function startVideo() {
   const v = document.createElement('video'); v.setAttribute('playsinline', ''); v.muted = true; v.autoplay = true;
@@ -126,7 +126,7 @@ function launch(cam) {
     let down = null; const spin = () => document.querySelector('#spin');
     sc.addEventListener('pointerdown', e => down = { x: e.clientX, y: e.clientY, r: spin().getAttribute('rotation') });
     window.addEventListener('pointerup', () => down = null);
-    window.addEventListener('pointermove', e => { if (!down) return; spin().setAttribute('rotation', { x: Math.max(-45, Math.min(20, down.r.x + (e.clientY - down.y) * .2)), y: down.r.y + (e.clientX - down.x) * .3, z: 0 }); });
+    window.addEventListener('pointermove', e => { if (!down) return; spin().setAttribute('rotation', { x: Math.max(-20, Math.min(35, down.r.x + (e.clientY - down.y) * .2)), y: down.r.y + (e.clientX - down.x) * .3, z: 0 }); });
   }
 }
 $('#go-cam').onclick = () => launch(true);
@@ -137,7 +137,7 @@ $('#go-live').onclick = async () => {
   setTimeout(() => Game.toast('حرّك الجوال حولك… الشبكة أمامك! '), 1200);
   const rc = document.createElement('button'); rc.className = 'btn small ghost'; rc.textContent = 'أعِد الشبكة أمامي';
   rc.onclick = () => { const c = document.querySelector('[camera]').object3D; const d = new AFRAME.THREE.Vector3(); c.getWorldDirection(d);
-    const p = document.querySelector('#place'); p.object3D.position.set(-d.x * 1.7, 1.5, -d.z * 1.7); p.object3D.lookAt(0, 1.5, 0); };
+    const p = document.querySelector('#place'); p.object3D.position.set(-d.x * 1.45, 0.95, -d.z * 1.45); p.object3D.lookAt(0, 0.95, 0); };
   document.querySelector('#top').appendChild(rc);
 };
 $('#go-prev').onclick = () => launch(false);
