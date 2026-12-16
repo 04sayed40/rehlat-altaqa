@@ -39,22 +39,27 @@ const Game = (() => {
       o.start(t0); o.stop(t0 + .09 * f.length + .2);
     } catch (e) {}
   }
-  // سحب وإفلات يعمل باللمس والفأرة
+  // اختيار بالضغط ثم الضغط على المكان (ويعمل السحب والإفلات أيضًا) باللمس والفأرة
   function dragDrop(chips, zones, onDrop) {
+    let sel = null;
+    const pick = c => { if (sel) { sel.style.outline = ''; sel.style.transform = ''; } sel = c; if (c) { c.style.outline = '4px solid #f4a62a'; c.style.outlineOffset = '2px'; c.style.transform = 'scale(1.06)'; } };
+    const zoneOf = el => zones.find(z => z.contains(el));
+    zones.forEach(z => z.addEventListener('click', e => { if (!sel || chips.some(c => !c.classList.contains('ok') && c.contains(e.target))) return; const c = sel; pick(null); if (!c.classList.contains('ok')) onDrop(c, z); }));
     chips.forEach(chip => {
       chip.addEventListener('pointerdown', e => {
         if (chip.classList.contains('ok')) return;
         e.preventDefault();
-        const r = chip.getBoundingClientRect(); const ghost = chip.cloneNode(true);
-        ghost.classList.add('drag'); ghost.style.left = r.left + 'px'; ghost.style.top = r.top + 'px'; ghost.style.width = r.width + 'px';
-        document.body.appendChild(ghost); chip.style.opacity = .35;
-        const dx = e.clientX - r.left, dy = e.clientY - r.top;
+        const r = chip.getBoundingClientRect(); let ghost = null; let moved = false;
+        const sx = e.clientX, sy = e.clientY, dx = sx - r.left, dy = sy - r.top;
         const move = ev => {
+          if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 10) return;
+          if (!moved) { moved = true; pick(null); ghost = chip.cloneNode(true); ghost.classList.add('drag'); ghost.style.left = r.left + 'px'; ghost.style.top = r.top + 'px'; ghost.style.width = r.width + 'px'; document.body.appendChild(ghost); chip.style.opacity = .35; }
           ghost.style.left = (ev.clientX - dx) + 'px'; ghost.style.top = (ev.clientY - dy) + 'px';
           zones.forEach(z => { const zr = z.getBoundingClientRect(); z.classList.toggle('over', ev.clientX > zr.left && ev.clientX < zr.right && ev.clientY > zr.top && ev.clientY < zr.bottom); });
         };
         const up = ev => {
           document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up);
+          if (!moved) { const zt = zoneOf(chip); if (sel && sel !== chip && zt && zt !== zoneOf(sel)) { const c = sel; pick(null); onDrop(c, zt); } else pick(sel === chip ? null : chip); return; }
           ghost.remove(); chip.style.opacity = 1;
           const z = zones.find(z => { const zr = z.getBoundingClientRect(); return ev.clientX > zr.left && ev.clientX < zr.right && ev.clientY > zr.top && ev.clientY < zr.bottom; });
           zones.forEach(z => z.classList.remove('over'));

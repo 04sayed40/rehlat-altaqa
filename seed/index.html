@@ -35,7 +35,7 @@
   <!-- اللعبة ١ -->
   <section class="card" id="g1">
     <div class="lvl"><img src="../assets/img/icon_game.webp" alt=""><div><h2>اللعبة ١: حيٌّ أم غيرُ حيّ؟</h2>
-      <div>اسحب كل بطاقة إلى السلة الصحيحة. تذكّر: المخلوق الحي <b>ينمو، ويتغذى، ويحتاج إلى الماء</b>.</div></div></div>
+      <div>اضغط كل بطاقة ثم اضغط السلة الصحيحة (أو اسحبها إليها). تذكّر: المخلوق الحي <b>ينمو، ويتغذى، ويحتاج إلى الماء</b>.</div></div></div>
     <div class="progress" style="margin:10px 0"><i id="p1"></i></div>
     <div id="pool"></div>
     <div class="zones">
@@ -48,7 +48,7 @@
   <!-- اللعبة ٢ -->
   <section class="card" id="g2">
     <div class="lvl"><img src="../assets/img/leaf.webp" alt=""><div><h2>اللعبة ٢: مطبخ الورقة</h2>
-      <div>الورقة هي «مطبخ» النبات. اسحب إليها <b>المكوّنات الثلاثة</b> التي تحتاج إليها لتصنع الغذاء. احذر من المكوّنات الخاطئة!</div></div></div>
+      <div>الورقة هي «مطبخ» النبات. اضغط كل مكوّن من <b>المكوّنات الثلاثة</b> التي تحتاج إليها لتصنع الغذاء، ثم اضغط الورقة (أو اسحبه إليها). احذر من المكوّنات الخاطئة!</div></div></div>
     <div class="leafbox zone" data-z="leaf" style="display:block"><img class="leaf" src="../assets/img/leaf.webp" alt="ورقة نبات"></div>
     <div class="got" id="got"></div>
     <div id="pool2" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"></div>
@@ -102,8 +102,8 @@ Game.dragDrop([...pool2.children], [document.querySelector('.leafbox')], (c) => 
     if (fed === 3) {
       document.querySelector('.leafbox').classList.add('fed');
       const r = document.getElementById('r2'); r.classList.remove('hidden');
-      r.innerHTML = `<span class="stars">${Game.stars(3)}</span><br>رائع! استخدمت الورقة <b>ضوء الشمس والماء والهواء</b> فصنعت الغذاء. لذلك نسمّي النبات <b>مُنتِجاً</b>: إنه يصنع غذاءه بنفسه.`;
-      Game.badge('chef', 'طاهي الورقة'); Game.speak('رائع! النبات يصنع غذاءه بنفسه من ضوء الشمس والماء والهواء. لذلك نسميه منتجاً');
+      r.innerHTML = `<span class="stars">${Game.stars(3)}</span><br>رائع! استخدمت الورقة <b>ضوء الشمس والماء والهواء</b> فصنعت الغذاء. لذلك نسمّي النبات <b>مُنتِجًا</b>: إنه يصنع غذاءه بنفسه.`;
+      Game.badge('chef', 'طاهي الورقة'); Game.speak('رائع! النبات يصنع غذاءه بنفسه من ضوء الشمس والماء والهواء. لذلك نسميه منتجًا');
     }
   } else { c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); Game.beep(false); Game.toast('النبات لا يأكل ' + c.textContent.trim() + '! إنه يصنع غذاءه بنفسه.'); }
 });

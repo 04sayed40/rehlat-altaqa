@@ -60,7 +60,7 @@
   <!-- لعبة التصنيف -->
   <section class="card" id="g3">
     <h2>المهمة ٢: لعبة «ماذا تأكل؟»</h2>
-    <p>اسحب كل حيوان إلى المجموعة المناسبة حسب غذائه.</p>
+    <p>اضغط كل حيوان ثم اضغط المجموعة المناسبة حسب غذائه (أو اسحبه إليها).</p>
     <div class="progress"><i id="p3"></i></div>
     <div class="pool" id="pool3" style="margin-top:10px"></div>
     <div class="zones3">
@@ -137,7 +137,7 @@ document.getElementById('check4').onclick = () => {
   if (ok === 4) {
     Game.add(20); Game.beep(true);
     const txt = ROUNDS[R].c.map(x => x[1]).join(' ← ');
-    r4.innerHTML = `صحيح! <b>الشمس ← ${txt}</b><br>تبدأ السلسلة دائماً بالمنتِج، والسهم يشير من الغذاء إلى من يأكله.` + (R < 2 ? ' <button class="btn small" id="next">الجولة التالية </button>' : ' أنهيت الجولات الثلاث!');
+    r4.innerHTML = `صحيح! <b>الشمس ← ${txt}</b><br>تبدأ السلسلة دائمًا بالمنتِج، والسهم يشير من الغذاء إلى من يأكله.` + (R < 2 ? ' <button class="btn small" id="next">الجولة التالية </button>' : ' أنهيت الجولات الثلاث!');
     Game.speak('الشمس، ثم ' + ROUNDS[R].c.map(x => x[1]).join('، ثم '));
     if (R < 2) document.getElementById('next').onclick = () => { R++; round(); }; else Game.badge('chainer', 'بنّاء السلاسل');
   } else { Game.beep(false); r4.innerHTML = `صحّحت ${ok} من 4. ابدأ بالمخلوق الذي <b>يصنع غذاءه بنفسه</b>، ثم اسأل: «من يأكله؟»`; }

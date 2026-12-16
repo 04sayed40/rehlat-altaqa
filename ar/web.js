@@ -28,7 +28,7 @@ const CHAINS = [
 const eatersOf = id => EDGES.filter(e => e[0] === id).map(e => e[1]);
 const foodsOf = id => EDGES.filter(e => e[1] === id && e[0] !== 'sun').map(e => e[0]);
 
-// تحليل «ماذا لو اختفى؟» – يولّد النتائج والنص تلقائياً من الشبكة
+// تحليل «ماذا لو اختفى؟» – يولّد النتائج والنص تلقائيًا من الشبكة
 function whatIf(id) {
   const n = NODES[id];
   const hurt = eatersOf(id).filter(x => x !== 'decomposers');
@@ -46,11 +46,11 @@ function whatIf(id) {
   hurt.forEach(h => {
     const other = foodsOf(h).filter(f => f !== id);
     lines.push(other.length
-      ? `${NODES[h].ar}: فقد أحد مصادر غذائه، لكنه يستطيع أن يأكل ${other.map(o => NODES[o].ar).join(' و')} (الشبكة تعطيه بديلاً).`
+      ? `${NODES[h].ar}: فقد أحد مصادر غذائه، لكنه يستطيع أن يأكل ${other.map(o => NODES[o].ar).join(' و')} (الشبكة تعطيه بديلًا).`
       : `${NODES[h].ar}: فقد غذاءه الوحيد في هذه الشبكة، فيقلّ عدده وقد يضطر إلى الرحيل.`);
   });
   grow.forEach(g => lines.push(`${NODES[g].ar}: قلّ من يأكله، فقد يزداد عدده.`));
-  shrink.forEach(s => lines.push(`${NODES[s].ar}: قد يقلّ؛ لأن من يتغذى عليه أصبح أكثر عدداً.`));
+  shrink.forEach(s => lines.push(`${NODES[s].ar}: قد يقلّ؛ لأن من يتغذى عليه أصبح أكثر عددًا.`));
   if (!lines.length) lines.push('لا يأكله أحد في هذه الشبكة، لكنه يتأثر إذا قلّ غذاؤه.');
   return { hurt, grow, shrink, lines };
 }
@@ -60,7 +60,7 @@ function whatIf(id) {
 // المخلوقات واللوح منحوتة في Blender ومصدّرة بصيغة glTF مع حركاتها (assets/ar/pond.glb)
 const M3 = (() => {
   const T = AFRAME.THREE;
-  // لوحة اسم تواجه الكاميرا دائماً
+  // لوحة اسم تواجه الكاميرا دائمًا
   function label(text) {
     const cv = document.createElement('canvas'); cv.width = 512; cv.height = 150;
     const c = cv.getContext('2d');
